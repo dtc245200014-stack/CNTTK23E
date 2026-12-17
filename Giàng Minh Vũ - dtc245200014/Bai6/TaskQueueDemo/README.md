@@ -1,5 +1,7 @@
 ﻿# TaskQueueDemo — RabbitMQ và Worker Service
 
+> README tổng hợp Bài 6, bốn project ứng dụng, hướng dẫn chạy hai solution và bảng phá thử theo tiêu chí chấm nằm tại [README ở thư mục Bai6](../README.md). Trạng thái broker nêu dưới đây là ghi chép từ lần triển khai trước, chưa được xác minh lại trong lượt cập nhật hiện tại.
+
 ## Mục tiêu và luồng
 
 Ví dụ gồm đúng ba project: hợp đồng message, producer console và consumer Worker Service.
@@ -15,7 +17,7 @@ MessageSender
 
 Solution là TaskQueueDemo.slnx. Hợp đồng TaskMessage và QueueNames.TaskQueue nằm trong src/Messaging.Contracts.
 
-> Bản PDF được gửi riêng trong Downloads, không nằm trong thư mục Bai6. Trong lượt rà soát này, tài liệu được đọc để đối chiếu phần TaskQueueDemo và bài luyện tập cuối mục; phần EduSubmit phía sau không thuộc phạm vi dự án này. Các phần mã rút gọn được hoàn thiện để chạy được đều nêu ở mục “Diễn giải và hoàn thiện”.
+> Tệp PDF bài giảng không có trong workspace `Bai6`; README này mô tả cấu trúc và hành vi của mã nguồn hiện có. Các phần mã rút gọn được hoàn thiện để chạy được nêu ở mục “Diễn giải và hoàn thiện”.
 
 ## Điều kiện và trạng thái môi trường đã kiểm tra
 

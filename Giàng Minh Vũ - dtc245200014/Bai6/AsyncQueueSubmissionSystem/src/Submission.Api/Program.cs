@@ -90,8 +90,6 @@ internal sealed class RabbitMqPublisher(IConfiguration configuration) : IAsyncDi
     {
         HostName = configuration["RabbitMq:HostName"] ?? "localhost",
         Port = int.TryParse(configuration["RabbitMq:Port"], out var port) ? port : 5673,
-        UserName = configuration["RabbitMq:UserName"] ?? "guest",
-        Password = configuration["RabbitMq:Password"] ?? "guest",
         AutomaticRecoveryEnabled = true
     };
 

@@ -1,5 +1,7 @@
 # AsyncQueueSubmissionSystem
 
+> Hướng dẫn tổng hợp Bài 6, bốn project ứng dụng, ba nội dung giải thích và bảng PT1–PT4 nằm trong [README ở thư mục Bai6](../README.md). Các trạng thái broker trong tài liệu này được ghi từ lần triển khai trước; chúng chưa được chạy lại trong lượt cập nhật hiện tại.
+
 Phần 3: API xác thực yêu cầu, đưa job bền vững vào RabbitMQ và trả `202 Accepted`; console worker chấm bài ở nền. Solution dùng .NET 10 và `RabbitMQ.Client` 7.2.2.
 
 ## Cấu trúc
@@ -149,7 +151,9 @@ Không xóa queue để thử. Chỉ thao tác trên `edusubmit.grading.jobs` n�
 
 Slide mở rộng Bài 6 có thể bổ sung PUT API; luồng cơ bản ở đây chỉ giữ `Processing` và in điểm tại worker.
 
-## Trạng thái xác minh của lần triển khai
+## Trạng thái xác minh của lần triển khai trước
+
+Các kết quả dưới đây được giữ lại làm ghi chép lịch sử của lần triển khai trước, không phải xác minh của lượt cập nhật hiện tại. Xem `../README.md` để biết chính xác các bước vừa được build/kiểm tra và các ca broker vẫn chưa chạy.
 
 - `dotnet build .\AsyncQueueSubmissionSystem.slnx`: thành công, 0 warning, 0 error.
 - API thật: `GET /` 200; POST hợp lệ 202; status URL 200/`Processing`; ID lạ 404.

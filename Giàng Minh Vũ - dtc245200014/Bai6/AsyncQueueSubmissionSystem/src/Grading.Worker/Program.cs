@@ -12,8 +12,6 @@ var configuration = new ConfigurationBuilder()
 
 var hostName = configuration["RabbitMq:HostName"] ?? "localhost";
 var port = int.TryParse(configuration["RabbitMq:Port"], out var configuredPort) ? configuredPort : 5673;
-var userName = configuration["RabbitMq:UserName"] ?? "guest";
-var password = configuration["RabbitMq:Password"] ?? "guest";
 var workerName = Environment.GetEnvironmentVariable("WORKER_NAME") ?? configuration["Worker:Name"] ?? "W1";
 var gradingDelay = int.TryParse(Environment.GetEnvironmentVariable("GRADING_DELAY_SECONDS") ?? configuration["Worker:GradingDelaySeconds"], out var seconds)
     ? Math.Clamp(seconds, 0, 3600)
@@ -30,8 +28,6 @@ var factory = new ConnectionFactory
 {
     HostName = hostName,
     Port = port,
-    UserName = userName,
-    Password = password,
     AutomaticRecoveryEnabled = true
 };
 
@@ -58,7 +54,14 @@ consumer.ReceivedAsync += async (_, delivery) =>
         return;
     }
 
-    Console.WriteLine($"[{workerName}] Received submission={job.SubmissionId}, student={job.StudentId}, priority={job.Priority}.");
+    if (delivery.Redelivered)
+    {
+        Console.WriteLine($"[{workerName}] GIAO LAI submission={job.SubmissionId}, student={job.StudentId}, priority={job.Priority}.");
+    }
+    else
+    {
+        Console.WriteLine($"[{workerName}] Received submission={job.SubmissionId}, student={job.StudentId}, priority={job.Priority}.");
+    }
     try
     {
         var delay = job.Priority == 3 ? TimeSpan.FromSeconds(1) : TimeSpan.FromSeconds(gradingDelay);
